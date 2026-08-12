@@ -1,0 +1,19 @@
+{
+    "name": "rust",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "rust",
+    "workspaceFolder": "/workspace",
+    "remoteUser": "dev",
+    "updateRemoteUserUID": true,
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "streetsidesoftware.code-spell-checker",
+                "rust-lang.rust-analyzer",
+                "vadimcn.vscode-lldb",
+                "GitHub.vscode-pull-request-github",
+                "mhutchie.git-graph"
+            ]
+        }
+    }
+}

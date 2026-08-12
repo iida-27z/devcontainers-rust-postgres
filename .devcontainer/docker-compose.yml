@@ -1,0 +1,14 @@
+services:
+  rust:
+    build:
+      context: .
+      dockerfile: ./docker/rust/Dockerfile
+    environment:
+      - TZ=${TZ}
+      - RUST_BACKTRACE=full
+      - RUST_LIB_BACKTRACE=1
+    volumes:
+      - ../:/workspace:cached
+    command: ["sleep", "infinity"]
+    ulimits:
+      core: 0
