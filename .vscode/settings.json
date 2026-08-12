@@ -1,0 +1,31 @@
+{
+    // スペルチェッカーの設定
+    "cSpell.words": [
+        "clippy",
+        "dbname",
+        "EOSQL",
+        "getent",
+        "healthcheck",
+        "initdb",
+        "isready",
+        "mhutchie",
+        "mtxr",
+        "NOPASSWD",
+        "psql",
+        "rustup",
+        "sqltools",
+        "trixie",
+        "ulimits",
+        "userdel",
+        "vadimcn"
+    ],
+    "cSpell.useGitignore": true,
+    // gitの設定
+    "git.blame.statusBarItem.enabled": true,
+    // Rustの設定
+    "rust-analyzer.check.command": "clippy",
+    "[rust]": {
+        "editor.defaultFormatter": "rust-lang.rust-analyzer",
+        "editor.formatOnSave": true
+    }
+}

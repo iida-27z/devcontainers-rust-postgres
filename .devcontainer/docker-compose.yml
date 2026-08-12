@@ -1,0 +1,57 @@
+services:
+  rust:
+    build:
+      context: .
+      dockerfile: ./docker/rust/Dockerfile
+    environment:
+      - TZ=${TZ}
+      - RUST_BACKTRACE=full
+      - RUST_LIB_BACKTRACE=1
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - MIGRATION_USER=${MIGRATION_USER}
+      - MIGRATION_PASSWORD=${MIGRATION_PASSWORD}
+      - APP_SCHEMA=${APP_SCHEMA}
+      - APP_USER=${APP_USER}
+      - APP_PASSWORD=${APP_PASSWORD}
+    volumes:
+      - ../:/workspace:cached
+    networks:
+      - default
+    command: ["sleep", "infinity"]
+    ulimits:
+      core: 0
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    build:
+      context: .
+      dockerfile: ./docker/postgres/Dockerfile
+    environment:
+      - TZ=${TZ}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - MIGRATION_USER=${MIGRATION_USER}
+      - MIGRATION_PASSWORD=${MIGRATION_PASSWORD}
+      - APP_SCHEMA=${APP_SCHEMA}
+      - APP_USER=${APP_USER}
+      - APP_PASSWORD=${APP_PASSWORD}
+    volumes:
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d
+    networks:
+      default:
+        aliases:
+          - ${POSTGRES_HOST}
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', '${POSTGRES_USER}', '-d', '${POSTGRES_DB}']
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+networks:
+  default:
+    driver: bridge
