@@ -2,10 +2,18 @@
     // スペルチェッカーの設定
     "cSpell.words": [
         "clippy",
+        "dbname",
+        "EOSQL",
         "getent",
+        "healthcheck",
+        "initdb",
+        "isready",
         "mhutchie",
+        "mtxr",
         "NOPASSWD",
+        "psql",
         "rustup",
+        "sqltools",
         "trixie",
         "ulimits",
         "userdel",

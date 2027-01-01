@@ -4,7 +4,7 @@ RUN rustup component add rustfmt \
     && rustup component add clippy \
     && rustup component add rust-src
 
-RUN apt-get update && apt-get install -y --no-install-recommends git gh curl jq lld clang sudo \
+RUN apt-get update && apt-get install -y --no-install-recommends git gh curl jq lld clang sudo postgresql-client \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
